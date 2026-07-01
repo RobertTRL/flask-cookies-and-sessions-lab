@@ -27,13 +27,18 @@ def index_articles():
 
 @app.route('/articles/<int:id>', methods=["GET"])
 def show_article(id):
-    requests = session['page-views']
+    page_views = session.get('page_views', 0)
+    page_views += 1
+    session['page_views'] = page_views
 
-    if not requests:
-        session['page-views'] = 1
-    
-    else:
-        session['page-views'] += 1
+    article = Article.query.filter(Article.id == id).first()
+    if not article:
+        return {'message': f'Article {id} not found.'}, 404
+
+    article_json = ArticleSchema().dump(article)
+    article_json['page_views'] = page_views
+
+    return make_response(article_json)
 
 
 if __name__ == '__main__':
