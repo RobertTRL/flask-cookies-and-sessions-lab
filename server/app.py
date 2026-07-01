@@ -32,6 +32,10 @@ def show_article(id):
     session['page_views'] = page_views
 
     article = Article.query.filter(Article.id == id).first()
+
+    if page_views > 3:
+        return {'message' : 'Maximum limit reached'}, 401
+    
     if not article:
         return {'message': f'Article {id} not found.'}, 404
 
