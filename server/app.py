@@ -27,7 +27,13 @@ def index_articles():
 
 @app.route('/articles/<int:id>')
 def show_article(id):
-    pass
+    requests = session['page-views']
+
+    if not requests:
+        session['page-views'] = 1
+    
+    else:
+        session['page-views'] += 1
 
 
 if __name__ == '__main__':
